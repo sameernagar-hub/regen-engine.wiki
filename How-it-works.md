@@ -26,7 +26,7 @@ accomplishment never appear twice. The result is validated against the Fact Bank
 
 ## 4. Apply (`engine/apply/`)
 - **Round-robin over tabs.** Several applications run at once, each in its own browser tab, each as a generator that
-  pauses at every field and every wait. See [Algorithms](Algorithms).
+  pauses at every field and every wait. See [Algorithms](Algorithms.md).
 - **Answers.** Per-job extras → approved answers → presets via ordered rules → experience questions from the skills
   list → drafted answers for open-ended questions. Anything else goes to the candidate.
 - **Airbags** before every submit, then the submit, the confirmation check and a proof screenshot.
@@ -41,3 +41,6 @@ descriptions and turned into new fit-gate rules.
 ## The evidence
 Everything above writes to one append-only event log. The API, the live view, the memory graph and the public demo
 are all derived from it; nothing else is a source of truth.
+
+
+Related: [Home](Home.md) · [Architecture](Architecture.md) · [Discovery](Discovery.md) · [Fit gate](Fit-Gate.md) · [Tailoring](Tailoring.md) · [Apply engine](Apply-Engine.md) · [Email codes](Email-Codes.md) · [Outcomes](Outcomes-and-Learning.md) · [Platform](Platform.md) · [Metrics](Metrics.md)
