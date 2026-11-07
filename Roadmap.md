@@ -4,6 +4,8 @@ Ordered by expected impact on verified applications per hour, then by reach.
 
 | Next | Why it matters | Notes |
 |---|---|---|
+| Shadow to L2 (job agents) | Shadow retries its own parked jobs without a supervisor | needs 20+ held-out answers at >= 90% precision: [Shadow vision map](Shadow#vision-map-from-answering-to-owning-the-engine) |
+| Shadow nested agents | sub-agents per applier and job, sub-sub-agents per question, owned by Shadow | after L5 holds 30 clean days |
 | Missing answers from benchmark B2 | 67.5% of non-legal questions answerable; each gap is a `NEEDS YOU` | `scripts/bench_system.py` lists them |
 | Supervisor view of the containers | see each worker's health and batch in /control | v0.12 runs pipeline + N appliers + relay |
 | Benchmarks B5 to B7 | submissions/hour by N, code latency, fit-gate precision | [Benchmarks](Benchmarks) |
