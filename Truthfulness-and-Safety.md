@@ -35,7 +35,14 @@ A fired airbag records a flag, sends an SOS email if configured, screenshots the
 
 ## Human checks
 hCaptcha, reCAPTCHA, Cloudflare Turnstile and Ashby's automation flag are detected and handed to the candidate with
-the form filled and the resume ready. After an Ashby flag, Ashby submissions pause for 24 hours.
+the form filled and the resume ready. After an Ashby flag, Ashby submissions pause for 24 hours. Shadow never
+touches them either.
+
+## Shadow (11-06)
+[Shadow](Shadow) is your AI delegate: after two unanswered calls it answers a parked question as you, and the gates
+treat its answers like yours (legal ones stay on that job; EEO is always declined). It is held to the same rules as
+everything else here: presets and Fact Bank only, the honest answer where nothing is on file, never an invented fact.
+Every answer records its source (`you`, `shadow`, `engine`), and your answers always replace Shadow's.
 
 ## Privacy
 `profile/` and `workspace/` are git-ignored. CI runs a privacy gate on every pull request and push (PII patterns,

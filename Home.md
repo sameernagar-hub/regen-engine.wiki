@@ -34,7 +34,9 @@ flowchart LR
     TL --> AP[Apply engine<br/>adapters · answer resolver · RR scheduler · airbags]
     AP -->|code| EC[Email codes]
     EC --> AP
-    AP -->|CAPTCHA · legal · unknown| HQ[Human queue]
+    AP -->|CAPTCHA| HQ[Human queue · Desk]
+    AP -->|unknown question| SH[Shadow<br/>two calls, then answers as you]
+    SH -->|retry| AP
     AP --> EV[(events.jsonl<br/>+ proof PNGs)]
     EV --> OUT[Inbox outcomes · learn · report]
     OUT --> FB[Rejection feedback]

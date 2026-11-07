@@ -11,6 +11,8 @@ machine **and** a request from localhost.
 | `/facts` | the Fact Bank as a radial map (you → roles → facts, sized by use, colored by lane), every fact with usage bars, skills, sources; **Rules**: every rule that drives the engine (title filter, fit gate, learned phrases, form answers, airbags and limits, draft override) as tanks feeding a four-cylinder engine, pulses = firings from the event log, a filterable list per group | `GET /api/factbank`, `GET /api/rules` |
 | `/room`, `/room/[stage]`, `/job` | each stage as a room with its live log; one job's full timeline; Discover shows the panda and its orbs (see [Discovery](Discovery)) and the big-tech roles | `/api/stations`, `/api/job`, `/api/control/discover`, `/api/control/bigtech` |
 | `/graph` | the knowledge graph, layer by layer | `/api/graph` |
+| `/desk` | every job waiting on a human check, next to the desk browser itself (noVNC inline, no password prompt); Mark submitted / Skip | `/api/human`, `/api/reach/desk`, `POST /api/human/mark` |
+| `/shadow` | [Shadow](Shadow): the ignition sequence, the switchboard of ringing calls with countdowns and "Shadow recommends", who cleared the forms (24 h), Shadow's memory, the mode | `GET/POST /api/shadow`, `POST /api/shadow/pickup` |
 
 ## Gearbox and MCP pages (v1.1)
 

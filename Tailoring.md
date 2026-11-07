@@ -21,7 +21,7 @@ flowchart LR
     FB[(Fact Bank)] --> C
     C --> V{validate<br/>every id ∈ Fact Bank}
     V -->|reject| X[error, no PDF]
-    V --> F[fit to one page<br/>6 type steps, then drop a project]
+    V --> F[fill one dense page<br/>ranked reserve · one line per bullet]
     F --> PDF[Resume_<co>_<id>.pdf]
     PDF --> ATS[ATS read-back<br/>pypdf text ∩ JD terms]
     ATS --> EV[(resume event:<br/>facts, projects, skills, coverage)]
@@ -49,9 +49,20 @@ Lanes encode the user's real tracks; they are not personas.
 Rejects any spec that references a fact, project or skill id that isn't in the Fact Bank. This check is the
 guarantee that the composer can't fabricate.
 
-### One-page fit (`resume.fit`)
-Six leading/size steps (11.6/9.3 → 10.0/8.8). If it still runs to two pages, drop the least relevant (last)
-project and retry, recursively. If it still doesn't fit, the job is skipped (the batch continues).
+### One full page, one line per bullet (`resume.fit`, 11-05)
+The page fills from a ranked reserve of Fact Bank bullets and projects (`spec["_more"]`) until it is full, then uses
+the largest type that still fits; the summary is capped at 2 sentences and every role in the bank gets a place.
+
+- **Wordings per fact** (Fact Bank `variants`): several one-line rewordings of the same fact, each leading with a
+  different angle (performance, reliability, AI, front end, data, hardware). `tailor` ranks them by JD match and
+  `resume.pick_text` prints the first that fits on one line (width measured in points). The validator checks every
+  pick exists in the bank.
+- **Role Keywords line** (`engine/tailoring/keywords.py`): every technical term in the JD the page does not show yet,
+  in the JD's own spelling, uncapped. `REGEN_JD_KEYWORDS=0` turns it off.
+- **QA gate, self-test, learning**: `resume.qa` (pages, fill ratio, wrapped bullets, duplicates, picks) skips a broken
+  resume; `selftest.py` tailors recent JDs hourly and holds the batch if most fail; `learn.py` weights wordings by
+  OA/interview vs rejection outcomes, capped so the JD match always leads.
+- **Titles**: software, AI and CS-related hardware only; sales, solutions, support and analyst roles are dropped.
 
 ### ATS read-back (`compose.ats_check`)
 The PDF is parsed back with `pypdf` and the score is the share of the JD terms you have that a parser can actually

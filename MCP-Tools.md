@@ -50,7 +50,7 @@ Every tool the engine exposes over MCP (43 tools), grouped by the engine level i
 |---|---|---|
 | `human_queue` | read | What only the human can do right now (each job's latest state): personal questions, bot checks, missing answers. |
 | `needs_by_question` | read | What's waiting on the user, grouped by blocking question (answer one question to unblock many jobs). |
-| `answer_save` | write | Save the user's answer to a blocking question (reused on every form that asks it; legal / EEO / sponsorship questions are refused: those come from presets only). Needs REGEN_MCP_WRITE=1. |
+| `answer_save` | write | Save an answer to a blocking question as Shadow, the user's AI delegate (`by="shadow"`, default) or as the user (`by="user"`). The gate treats both alike: reused on every form, legal / sponsorship answers kept on that one job, EEO decline-only. Answers must be true (Fact Bank or presets). Needs REGEN_MCP_WRITE=1. |
 | `inbox_record` | write | Record recruiting emails the assistant read from the user's inbox: messages = [{date, from, subject, snippet}]. Classifies confirmation / rejection / OA / interview / offer / scam and links them to applications. Needs REGEN_MCP_WRITE=1. |
 | `answer_queue_add` | write | Queue an answer to a blocking question (the answers container saves it and retries the job). Legal / sponsorship / EEO / sensitive questions are refused. Needs REGEN_MCP_WRITE=1. |
 | `answer_queue_status` | read | Answer queue state: waiting, claimed, done and refused counts, plus the latest refusals. |

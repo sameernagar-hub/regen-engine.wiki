@@ -14,6 +14,7 @@
 - [Job priority](Job-Priority)
 - [Tailoring](Tailoring)
 - [Apply engine](Apply-Engine)
+- [Shadow: two calls, then your AI](Shadow)
 - [Email codes](Email-Codes)
 - [Scale-out](Scale-Out)
 - [How it runs](How-It-Runs)

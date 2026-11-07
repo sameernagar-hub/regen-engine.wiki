@@ -8,7 +8,12 @@ No. Legal answers come only from the presets, anything unknown goes to you, and 
 legal answers drift from the presets.
 
 **Does it solve CAPTCHAs?**
-No. They're handed to you with the form filled.
+No, and neither does Shadow. They're handed to you with the form filled.
+
+**What happens when a form asks something only I can answer and I'm away?**
+The engine calls you twice (5 minutes apart by default). If neither call is picked up, [Shadow](Shadow), your AI
+delegate, answers as you from your presets and Fact Bank, remembers the answer, and retries the application. You
+see what Shadow recommends on `/shadow` while the calls ring.
 
 **Why only Greenhouse, Ashby, Lever and Workable?**
 They publish public job APIs and have consistent forms. Workday and iCIMS need accounts; adapters are planned with the
