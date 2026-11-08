@@ -2,6 +2,8 @@
 
 > **Hit the role in its first hour, not its first week, with a resume that can't lie.**
 
+> **Coming in v2.0: [ALIVE](Revamp-v2).** The control room becomes the running engine: real events move real parts, Shadow takes the wheel on screen, and 15 pages become 4 rooms.
+
 REGEN is an open-source, local-first engine that runs a job search end to end:
 
 - **Finds** roles at the source: it polls ~5,900 company boards on nine ATSs and six big-tech careers portals and resolves alerts, lists and
