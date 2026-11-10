@@ -21,6 +21,16 @@ published.
 | Lead resolution | alerts 45 relevant → 6 at source; newgrad 215 → 34 | `engine alerts`, `engine newgrad` output |
 | Big-tech roles ready | 6 portals; 66 new roles on the first 6-portal run (10-21) | `python -m engine bigtech 3` |
 
+## Funnel (2026-11-09)
+
+`python -m engine report funnel` (code: `engine/feedback/funnel.py`). Over 443 verified applications: 154 replied
+(34.8%), 5 OAs, 0 interviews, 0 offers. Every rate carries a 95% Wilson interval; a group is marked only when its
+interval clears the interval of all other applications, and the report says how many groups were compared.
+
+The one marked split: **all 5 OAs came from tier-2 employers** (5 of 62, 8.1 per 100, interval 3.5 to 17.5) against
+0 of 359 at employers on no tier list (0 to 1.1). One of 20 groups compared, so it is a lead to test, not proof.
+Posting age and the Role Keywords switch are logged from 11-09 on; earlier applications show "not recorded".
+
 ## What a "verified application" means
 
 The company's confirmation page was reached and saved as a full-page screenshot, *and* the event log's latest status
