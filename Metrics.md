@@ -5,8 +5,8 @@ published.
 
 | Metric | Value | Reproduce |
 |---|---|---|
-| **Interviews and OAs per 100 verified applications** | **1.2 per 100** (2026-11-09): 426 verified, 5 OAs, 0 interviews, 0 offers; 95% Wilson interval 0.5 to 2.7. This is the number that matters, shown beside every volume figure. | `python -m engine report rate` (code: `engine/feedback/funnel.py`; an outcome counts when the mail classifier ties an OA / interview / offer mail to a verified application) |
-| Applications verified | 426 to date (2026-11-09) | `python -m engine report` |
+| **Interviews and OAs per 100 verified applications** | **0.2 per 100** (2026-11-09): 443 verified, 1 OA, 0 interviews, 0 offers; 95% Wilson interval 0.0 to 1.3. This is the number that matters, shown beside every volume figure. | `python -m engine report rate` (code: `engine/feedback/funnel.py`; an outcome counts when the mail classifier ties an OA / interview / offer mail to a verified application) |
+| Applications verified | 443 to date (2026-11-09) | `python -m engine report` |
 | Applications submitted | 282 to date (2026-10-22) | ledger: latest status `SUBMITTED` per posting; `python -m engine report` lists those whose proof is still on disk (proofs are pruned after 90 days) |
 | Best day | 49 (2026-10-10) | `python -m engine report 2026-10-10` |
 | Boards polled | ~5,950 live (6,362 listed, 406 of them dead); 'hot' passes rescan ~3,460 every 5 min in gear 2 | `workspace/boards.json`; a full scan prints the count |
@@ -23,13 +23,21 @@ published.
 
 ## Funnel (2026-11-09)
 
-`python -m engine report funnel` (code: `engine/feedback/funnel.py`). Over 443 verified applications: 154 replied
-(34.8%), 5 OAs, 0 interviews, 0 offers. Every rate carries a 95% Wilson interval; a group is marked only when its
-interval clears the interval of all other applications, and the report says how many groups were compared.
+`python -m engine report funnel` (code: `engine/feedback/funnel.py`). Over 443 verified applications: 150 replied
+(33.9%), **1 OA, 0 interviews, 0 offers**. Every rate carries a 95% Wilson interval; a group is marked only when its
+interval clears the interval of all other applications. No split stands out: lane, ATS, tier and the rest are
+counts, not findings. Posting age and the Role Keywords switch are logged from 11-09 on.
 
-The one marked split: **all 5 OAs came from tier-2 employers** (5 of 62, 8.1 per 100, interval 3.5 to 17.5) against
-0 of 359 at employers on no tier list (0 to 1.1). One of 20 groups compared, so it is a lead to test, not proof.
-Posting age and the Role Keywords switch are logged from 11-09 on; earlier applications show "not recorded".
+**Correction (same day).** The first reading said "5 OAs, 1.2 per 100, all from tier-2 employers". A hand-check of the
+mail labels showed the mail matcher had tied one employer's assessment request to all 6 roles applied to there. A
+positive now counts once per employer.
+
+### Mail labeler hand-check (2026-11-09)
+
+30 random labeled mails plus every positive label, read by subject. Confirmations: 16 of 16 right. Rejections: 14,
+subjects are neutral ("an update on your application"), so their precision needs the bodies and was not checked.
+Assessment labels: 6 of 6 are real assessment mails, but job attribution was 1 of 6 (fixed above). Recall on replies
+the labeler left unlabeled was not measured yet.
 
 ## What a "verified application" means
 
