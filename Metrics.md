@@ -5,6 +5,8 @@ published.
 
 | Metric | Value | Reproduce |
 |---|---|---|
+| **Interviews and OAs per 100 verified applications** | **1.2 per 100** (2026-11-09): 426 verified, 5 OAs, 0 interviews, 0 offers; 95% Wilson interval 0.5 to 2.7. This is the number that matters, shown beside every volume figure. | `python -m engine report rate` (code: `engine/feedback/funnel.py`; an outcome counts when the mail classifier ties an OA / interview / offer mail to a verified application) |
+| Applications verified | 426 to date (2026-11-09) | `python -m engine report` |
 | Applications submitted | 282 to date (2026-10-22) | ledger: latest status `SUBMITTED` per posting; `python -m engine report` lists those whose proof is still on disk (proofs are pruned after 90 days) |
 | Best day | 49 (2026-10-10) | `python -m engine report 2026-10-10` |
 | Boards polled | ~5,950 live (6,362 listed, 406 of them dead); 'hot' passes rescan ~3,460 every 5 min in gear 2 | `workspace/boards.json`; a full scan prints the count |
