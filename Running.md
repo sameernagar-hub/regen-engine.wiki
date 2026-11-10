@@ -1,5 +1,17 @@
 # Running the engine
 
+## Try it first (no setup)
+```bash
+git clone https://github.com/sameernagar-hub/regen-engine && cd regen-engine
+python -m engine try resume.txt                  # a PDF needs: pip install pypdf
+```
+Reads the resume, scans 40 sample public Greenhouse boards, runs the default fit gate and prints the 10 best-fitting
+fresh roles with the reason each passed, plus how many were blocked and why. No database, no Docker, nothing applied,
+nothing saved. Options: `--boards N` (default 40), `--days D` (freshness, default 14).
+
+Measured 2026-11-09 on a clean `python:3.12-slim` container (standard library only, nothing installed): **2 s** from
+the copied source to the first result (~7,300 postings scanned). The clone itself depends on your connection.
+
 ## A day's run
 ```bash
 python -m engine scan 1                          # every registered board, postings from the last 24 h
