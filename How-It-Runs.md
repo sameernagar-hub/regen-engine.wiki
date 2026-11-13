@@ -49,7 +49,7 @@ relay (1)     codes from the Gmail feed tab -> codes/<board>_<id>.txt for whiche
 `scan` finds it, then `prune` keeps it if fillable, then `select` ranks it (band, score), then `build` writes the
 resume and the batch entry, then a worker claims the part, then the tab opens the form, then answers are filled
 (rules, saved answers, drafts), then the resume is uploaded, then submit. If an email code is needed the job waits on
-`codes/*.wait` and the relay delivers the code. Then the confirmation page is checked, a proof screenshot is taken and an
+`codes/*.wait` and the relay delivers the code. Then the confirmation page is checked, a text proof (URL + page text) is saved and an
 `application` event is written to `events.jsonl` (status, answers, resume, proof). Later, inbox outcomes become
 `outcome` events and lane reply rates feed back into priority.
 

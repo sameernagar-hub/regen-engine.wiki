@@ -27,7 +27,7 @@ doubles throughput; bot flags and email codes are the usual limits.
 On your machine: `profile/` and `workspace/`, both git-ignored. CI blocks commits that would leak personal data.
 
 **Can I see what it sent?**
-Yes: the confirmation screenshot, every question and answer, the facts each resume used, and every drafted answer.
+Yes: the confirmation page (its URL and text), every question and answer, the facts each resume used, and every drafted answer.
 
 **Does it run on its own?**
 Not since v0.8. You start it; `workspace/STOP` stops it.

@@ -1,7 +1,12 @@
 # REGEN v2.0 "ALIVE": the revamp
 
-> **Status: planned.** v1.x is the released line and keeps applying. v2.0 is built one phase at a time, each phase
-> benchmarked and committed on its own, starting with Phase 0. Build checklist in the repo:
+> **Status (2026-11-13): in progress.** v1.x is the released line and keeps applying on :3000. v2.0 runs beside it
+> in its own `web-alive` container on http://127.0.0.1:3001. Built: Phase 0 (typed events, signal stream), Phase 1
+> (living home), Phase 1b (drivetrain parts are doors to their rooms), Phase 2 (Shadow co-driver seat), Phase 3
+> (exhaust trail of receipts, proof drawer), Phase 5 part 1 (rooms as drawers). On 11-11 the piston radial hero was
+> replaced by an **electric drivetrain** (closed circuit, live current, event pulses, Shadow clutch motor); the
+> piston wording below is the original plan, kept for the record, and `docs/ALIVE_PLAN.md` §0a maps it onto the
+> drivetrain. Each phase is benchmarked and committed on its own. Build checklist in the repo:
 > [`docs/ALIVE_PLAN.md`](https://github.com/sameernagar-hub/regen-engine/blob/main/docs/ALIVE_PLAN.md).
 
 ## Why a revamp
@@ -157,7 +162,7 @@ Accept:
 ### Phase 3: exhaust trail (receipts). Budget: 1 session
 Files: `apps/web/app/alive/{Trail.tsx,ProofDrawer.tsx}`, `engine.css`.
 - Each submit puff drifts up into a trail row (newest right). The trail is rebuilt from `/api/applications?today` on load.
-- Click → drawer with resume, answers, proof screenshot (`/api/proof/{name}`, `/resume/{name}`). Public: role+lane only.
+- Click → drawer with resume, answers, proof (`/api/proof/{name}`, `/resume/{name}`). Public: role+lane only.
 Accept:
 - [ ] Every puff tonight opens the right proof; reload keeps the trail; public build shows no company names.
 

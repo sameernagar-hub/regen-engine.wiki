@@ -21,6 +21,11 @@ rule would have answered Yes, which isn't true. v0.8 adds a long-term variant wh
 presets (needs sponsorship in the future → No), and the legal airbag checks the same variant, so a "Yes" there now
 stops the submission.
 
+The mirror case (11-12): "Do you **currently** require sponsorship?" is about today, and on OPT the true answer is No,
+while "now **or in the future**" is Yes. Questions about now had fallen through to the catch-all Yes. A derived
+"sponsorship now" preset answers them, and a regression test keeps the now and now-or-future wordings from ever
+sharing an answer.
+
 ## Airbags (checked before every submit)
 | Airbag | Trigger |
 |---|---|
@@ -31,7 +36,7 @@ stops the submission.
 | Rate caps | daily cap (default 25) and 3 per company per day |
 | Kill switch | `workspace/STOP` exists |
 
-A fired airbag records a flag, sends an SOS email if configured, screenshots the form, and moves on without submitting.
+A fired airbag records a flag, sends an SOS email if configured, saves a text proof of the form, and moves on without submitting.
 
 ## Human checks
 hCaptcha, reCAPTCHA, Cloudflare Turnstile and Ashby's automation flag are detected and handed to the candidate with

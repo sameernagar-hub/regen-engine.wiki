@@ -5,11 +5,11 @@ published.
 
 | Metric | Value | Reproduce |
 |---|---|---|
-| **Interviews and OAs per 100 verified applications** | **0.2 per 100** (2026-11-09): 443 verified, 1 OA, 0 interviews, 0 offers; 95% Wilson interval 0.0 to 1.3. This is the number that matters, shown beside every volume figure. | `python -m engine report rate` (code: `engine/feedback/funnel.py`; an outcome counts when the mail classifier ties an OA / interview / offer mail to a verified application) |
-| Applications verified | 443 to date (2026-11-09) | `python -m engine report` |
-| Applications submitted | 282 to date (2026-10-22) | ledger: latest status `SUBMITTED` per posting; `python -m engine report` lists those whose proof is still on disk (proofs are pruned after 90 days) |
+| **Interviews and OAs per 100 verified applications** | **0.4 per 100** (2026-11-13, hand-checked): 509 verified, 1 OA, 1 interview, 0 offers; 95% Wilson interval 0.1 to 1.4. On 11-13 `report rate` printed 0.8 because the mail classifier filed two "thank you for applying" mails as interviews and a job alert as an offer (open bug). This is the number that matters, shown beside every volume figure. | `python -m engine report rate` (code: `engine/feedback/funnel.py`; an outcome counts when the mail classifier ties an OA / interview / offer mail to a verified application) |
+| Applications verified | 509 to date (2026-11-13) | `python -m engine report` |
+| Applications submitted | 542 to date (2026-11-13) | ledger: latest status `SUBMITTED` per posting; `python -m engine report` lists those whose proof is still on disk (proofs are pruned after 90 days) |
 | Best day | 49 (2026-10-10) | `python -m engine report 2026-10-10` |
-| Boards polled | ~5,950 live (6,362 listed, 406 of them dead); 'hot' passes rescan ~3,460 every 5 min in gear 2 | `workspace/boards.json`; a full scan prints the count |
+| Boards polled | ~7,100 live (7,575 listed, 438 of them dead; 2026-11-13); 'hot' passes rescan ~3,460 every 5 min in gear 2 | `workspace/boards.json`; a full scan prints the count |
 | Fresh postings per hot scan | ~14,300 of ~157,000 postings (fresh window), ~1,000 after the title gate | `python -m engine scan 1` output |
 | ATS read-back | 77–100% of matched JD terms | `resume` events → `coverage.ats.score` |
 | Scheduler throughput | ×2.05 (3 tabs), ×2.5 (4 tabs) vs sequential | `python scripts/bench_scheduler.py 20 3` (seeded) |
@@ -41,7 +41,7 @@ the labeler left unlabeled was not measured yet.
 
 ## What a "verified application" means
 
-The company's confirmation page was reached and saved as a full-page screenshot, *and* the event log's latest status
+The company's confirmation page was reached and saved (a full-page screenshot until 11-12, its URL and page text since), *and* the event log's latest status
 for that URL is `SUBMITTED`. Form-filled-but-unsubmitted, CAPTCHA-blocked or unconfirmed attempts are not counted.
 
 ## Funnel on a strong day (2026-10-09)

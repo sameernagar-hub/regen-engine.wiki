@@ -67,7 +67,7 @@ rate limits and bot checks see spread-out traffic.
 
 ## Proof
 
-Every attempt ends with a full-page screenshot in `workspace/proof/`. A submission counts as **verified** only if the
+Every attempt ends with a text proof in `workspace/proof/` (the page URL and the first 1,500 characters of what the page says; screenshots until 11-12, when they had grown to 450 MB). A submission counts as **verified** only if the
 latest status is `SUBMITTED` *and* the proof file exists (`engine report`).
 
 Related: [Email codes](Email-Codes.md) · [Tailoring](Tailoring.md) · [Truthfulness and safety](Truthfulness-and-Safety.md) ·
