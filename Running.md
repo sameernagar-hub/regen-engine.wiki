@@ -9,6 +9,11 @@ Reads the resume, scans 40 sample public Greenhouse boards, runs the default fit
 fresh roles with the reason each passed, plus how many were blocked and why. No database, no Docker, nothing applied,
 nothing saved. Options: `--boards N` (default 40), `--days D` (freshness, default 14).
 
+**No clone at all:** the [live demo's front page](https://regen-engine.onrender.com) has the same quick start as an
+**Intake** paste box (scroll below the engine, or click "Try it in a minute"). It runs the same rules in the site's own
+server (`POST /api/public/try`, a Node port kept in sync by `scripts/try_rules.py`), stores nothing, and allows one try
+per 30 s per visitor. The local control room (:3000) and `/docs` show the same box.
+
 Measured 2026-11-09 on a clean `python:3.12-slim` container (standard library only, nothing installed): **2 s** from
 the copied source to the first result (~7,300 postings scanned). The clone itself depends on your connection.
 
