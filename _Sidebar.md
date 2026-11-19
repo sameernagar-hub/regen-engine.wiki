@@ -22,6 +22,7 @@
 - [Evidence](Evidence)
 - [Efficiency](Efficiency)
 - [Benchmarks](Benchmarks)
+- [Resume classifier](Resume-Classifier)
 - [Outcomes and learning](Outcomes-and-Learning)
 - [Rejection feedback](Rejection-Feedback)
 - [Gearbox](Gearbox)

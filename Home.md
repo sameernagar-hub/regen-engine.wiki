@@ -83,6 +83,7 @@ flowchart LR
 | [Running the engine](Running.md) | A day's run, step by step |
 | [Configuration](Configuration.md) | Profile files, presets, every `REGEN_*` environment variable |
 | [Truthfulness and safety](Truthfulness-and-Safety.md) | Validator, presets-only legal answers, airbags, privacy gate |
+| [Resume classifier](Resume-Classifier.md) | How the Test drive reads any resume: tokenize, normalize, structure, classify; benchmark with F1 and a confusion matrix |
 | [Algorithms and complexity](Algorithms.md) | Scheduler, adaptive quantum, tailoring, matching: costs and measurements |
 | [Testing and evidence](Testing.md) | What is tested and how |
 | [Decisions](Decisions.md) | Dated design decisions and the reasons for them |
