@@ -19,6 +19,7 @@ machine **and** a request from localhost.
 - `/gearbox`: the animated constant-mesh gearbox (H-pattern shifter, clutch, live speed, learned-rule table) and, since 11-13, the **Governor** panel: the supervisor's applier ceiling with memory, CPU, page-timeout and daily-cap gauges and the reasons it is holding. See [Gearbox](Gearbox).
 - `/mcp`: the cord from your AI client to the engine, both MCP sockets live, every tool on its engine part. See [MCP tools](MCP-Tools).
 - The home engine gained both parts: the gearbox under the crankcase and the MCP plug wired into it.
+- `/orchestrator` (11-23): the **Fuel rail**. The supervisor is the pump (one stroke per real tick), every background agent is an injector that sprays while its task holds the lease, shows a shut valve and the reason while held, and failed tasks drip into the sump. Pick an injector to fire it once, pause or resume it. The home engine has its own fuel rail part on the right. See [Fuel rail](Fuel-rail).
 
 Hidden fun: the site has a few easter eggs. They are not announced in the UI; maintainers will find the list in the
 CHANGELOG (2026-10-22).

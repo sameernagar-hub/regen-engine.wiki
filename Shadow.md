@@ -83,6 +83,10 @@ Shadow now leans on your bank and similar answers first.
 `python -m engine shadow train | ladder | ask <question> | agents`; API `GET /api/shadow/brain`, `POST /api/shadow/train`,
 `GET /api/shadow/agents`.
 
+Since 11-23 the [Fuel rail](Fuel-rail) orchestrator runs the actions Shadow plans (retry a parked job, requeue a lost
+batch), each gated by the ladder. The user can put Shadow on **trial** at level 2 (`python -m engine shadow trial 2|off`)
+to test job agents before the rung is earned; the thresholds don't move and one violation ends the trial.
+
 ## Modes
 `autopilot` (11-07): no calls; Shadow answers on the form itself and picks up parked jobs at once, abstaining when unsure.
 `calls`: two calls to you, then Shadow. `always`: inline answers with calls kept for leftovers. `off`: only you.
