@@ -1,6 +1,6 @@
 # MCP tools
 
-Every tool the engine exposes over MCP (43 tools), grouped by the engine level it drives. This page is generated from
+Every tool the engine exposes over MCP (47 tools), grouped by the engine level it drives. This page is generated from
 `engine/connectors/mcp_server.py` (`/api/control/mcp` returns the same catalog live), so it matches the code.
 
 - **read** tools are always on.
@@ -73,7 +73,7 @@ Every tool the engine exposes over MCP (43 tools), grouped by the engine level i
 | `factbank` | read | The Fact Bank: every fact with how many resumes used it and in which lanes, plus roles, projects, skills, education and where each fact came from. The only source the engine writes from. |
 | `outreach_drafts` | write | Outreach drafts for recent submissions at tier companies and startups: subject, body (template lines + Fact Bank entries that application's resume used), and a Gmail compose link. Nothing is sent; the user adds the recipient. rebuild=True regenerates them (needs REGEN_MCP_WRITE=1). |
 
-## Fleet (7)
+## Fleet (10)
 
 | Tool | Kind | What it does |
 |---|---|---|
@@ -84,6 +84,9 @@ Every tool the engine exposes over MCP (43 tools), grouped by the engine level i
 | `quarantine_list` | read | Files the leak guard moved to quarantine (name, size, time; never contents). |
 | `scale` | write | Set how many appliers the supervisor may run (min..max, hard cap 12; 0..0 parks the fleet without a kill). Kept across restarts. Needs REGEN_MCP_WRITE=1. |
 | `orchestrator_status` | read | The agent orchestrator: every agent (periodic, daily, Shadow's plan actions) with its schedule, ladder level, budget and pause state, the open tasks (queued / leased / held with why) and the last finished ones. See [Fuel rail](Fuel-rail). |
+| `ignite` | write | Ignition: one call starts the engine the user's way: gear (default 3, never 4), Role Keywords, daily cap level, Shadow autopilot, orchestrator agents resumed; returns a status report. The Docker stack must already be up (scripts/ignite.sh brings it up first). Needs REGEN_MCP_WRITE=1. See [Ignition](Ignition). |
+| `cord_asks` | read | Claude cord: open asks the engine's agents sent to you (Shadow's abstained questions with their job, supervisor fleet problems, orchestrator dead letters), plus the last replies. Read-only. See [Claude cord](Claude-cord). |
+| `cord_reply` | write | Claude cord: answer an agent's ask by id. A question with a job is saved as Shadow's answer (same truth policy as answer_save: Fact Bank / presets only, EEO decline-only) and the job retries; for problems / dead letters, say what you did. Needs REGEN_MCP_WRITE=1. |
 
 ## Ledger (2)
 
