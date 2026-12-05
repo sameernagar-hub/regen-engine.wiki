@@ -20,7 +20,7 @@ server with 43 tools, a privacy gate in CI and 378 tests.
 
 | Applications submitted | Boards polled | Biggest day | MCP tools | Tests |
 |---|---|---|---|---|
-| **542** (ledger, 11-13; 509 with proof on disk) | **~7,100** | **49** (2026-10-10) | **43** | **378** |
+| **780** (ledger, 12-04; 12 OAs, 0 real interviews or offers) | **~8,200** | **49** (2026-10-10) | **43** | **378** |
 
 ## The system in one picture
 

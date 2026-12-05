@@ -29,14 +29,14 @@ the queue says how many are useful, the governor says how many are **safe right 
 
 | Signal | Source | Effect |
 |---|---|---|
-| Memory | the Docker VM's `MemAvailable`, priced at the measured applier size (at least 800 MB), keeping a 2 GB reserve | caps the ceiling at what fits; below the reserve, drain one |
+| Memory | the Docker VM's `MemAvailable`, priced at the measured applier size (at least 800 MB), keeping a reserve (host feed: `REGEN_HOST_RESERVE_MB`, default 1500; a run may lower it, e.g. 300, so a second applier fits) | caps the ceiling at what fits; below the reserve, drain one |
 | CPU | 1-minute load per CPU | above 70% hold (no new applier); above 95% drain one |
 | Page timeouts | application events of the last 30 min that died on a page/browser timeout | at 25% (at least 2 of 4+) drain one |
 | Daily cap | today's verified submissions vs the cap level | at the cap, down to the gear minimum |
 | Ramp | time since the last change | grow by one per 120 s (a new applier is ~20 MB until Chromium grows to ~700 MB); drain by one per 90 s |
 
 A drain is the same handshake as a downshift: the applier finishes the batch it holds, says "draining", and only then
-is stopped. Thresholds are env vars: `REGEN_MIN_FREE_MB`, `REGEN_APPLIER_MB`, `REGEN_MAX_LOAD`, `REGEN_SHED_LOAD`,
+is stopped. Thresholds are env vars: `REGEN_MIN_FREE_MB`, `REGEN_HOST_RESERVE_MB`, `REGEN_APPLIER_MB`, `REGEN_MAX_LOAD`, `REGEN_SHED_LOAD`,
 `REGEN_GROW_COOLDOWN`, `REGEN_SHED_COOLDOWN`.
 
 **Why it exists:** on 11-13 gear 3 grew to 7 appliers and the VM to 6.7 of 7.6 GB, and page loads began to time out.

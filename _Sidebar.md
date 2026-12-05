@@ -28,6 +28,7 @@
 - [Gearbox](Gearbox)
 - [Fuel rail: agent orchestrator](Fuel-rail)
 - [Ignition: one key starts it](Ignition)
+- [Crew: the Claude agents and skills](Crew)
 - [Claude cord: agents ask your AI](Claude-cord)
 - [Maintenance](Maintenance)
 - [MCP tools](MCP-Tools)

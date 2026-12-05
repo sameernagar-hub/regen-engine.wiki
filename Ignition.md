@@ -25,6 +25,7 @@ and recorded as an `ignite` event.
 
 | Door | How | Who runs it |
 |---|---|---|
+| Claude Code | `/regen-start` skill (args optional, e.g. `keywords off cap 0`) | runs `scripts/ignite.sh`, wakes the MCPs, starts the cord watcher and the [Crew](Crew) |
 | Shell | `sh scripts/ignite.sh [--gear 3] [--keywords on] [--cap 4] [--shadow autopilot]` | brings the Docker stack up (`scripts/start.sh`), then `engine ignite` inside the pipeline as the engine user |
 | MCP | `ignite(gear, keywords, cap, shadow)` | the bank MCP server, once the stack is up |
 | Control room | `/cord` → **Turn the key** (POST `/api/control/ignite`) | the API drops `workspace/ignite/request.json`; the supervisor's next tick (≤ 15 s) runs `engine ignite` as the engine user |
