@@ -66,7 +66,7 @@ Shadow answers from five strategies and takes the most confident answer, or abst
 Confidence = raw score x reliability, where reliability is a Beta posterior per (strategy, question type: yes/no,
 what/which, open), shrunk toward the strategy-wide value. A shape check lowers a paragraph given to a short factual
 question and a bare Yes/No given to a what/which question. Strategies that agree vote together (noisy-OR:
-1 - prod(1 - c)). Below the gate tau Shadow abstains and the job waits for you. A human check or a fact only you know
+1 - prod(1 - c)). Below the gate tau (capped at 0.6 since 12-10, `REGEN_SHADOW_TAU_MAX`; wrong-answer cost 1.5) Shadow abstains and the job waits for you. A human check or a fact only you know
 gets no candidate from any strategy.
 
 **Training and testing.** The gold set is every answer you typed (answers.json sources "web app" / "user"), minus

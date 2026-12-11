@@ -4,7 +4,7 @@ Ordered by expected impact on verified applications per hour, then by reach.
 
 | Next | Why it matters | Notes |
 |---|---|---|
-| **v2.0 ALIVE revamp** | the site becomes the running engine: real events move real parts, Shadow at the controls, 15 pages to 4 rooms, /docs | in progress on :3001 (Phases 0-3 and 5 part 1 built, electric drivetrain hero): [Revamp v2](Revamp-v2) |
+| ~~v2.0 ALIVE revamp~~ | retired 11-25 by the author's decision; the `web` control room on :3000 is current | removed |
 | Shadow to L2 (job agents) | Shadow retries its own parked jobs without a supervisor | needs 20+ held-out answers at >= 90% precision: [Shadow vision map](Shadow#vision-map-from-answering-to-owning-the-engine) |
 | Shadow nested agents | sub-agents per applier and job, sub-sub-agents per question, owned by Shadow | after L5 holds 30 clean days |
 | Missing answers from benchmark B2 | 67.5% of non-legal questions answerable; each gap is a `NEEDS YOU` | `scripts/bench_system.py` lists them |

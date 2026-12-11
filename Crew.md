@@ -37,3 +37,6 @@ drain, cap 0, keywords off, stack stopped, handoff written). The host's free mem
 
 ## Honest counts
 The engine's interview and offer counts are inflated by a mail-classifier bug; real interviews and offers are tracked by hand.
+
+## Spreader (12-10)
+`regen-spreader` (skill `regen-spread`, Haiku): once per run it checks which employers are near the per-company cap (1 per pass, 3 per 7 days, enforced in `engine/pipeline.py`) and adds open early-career roles at large companies, looking up each company's real careers URL before `boards_add`. All US states are in scope, California first.

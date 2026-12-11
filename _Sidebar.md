@@ -1,7 +1,6 @@
 **[REGEN](Home)**
 
 **Start**
-- [v2.0 revamp (planned)](Revamp-v2)
 - [Ideology](Ideology)
 - [How it works](How-it-works)
 - [Architecture](Architecture)
