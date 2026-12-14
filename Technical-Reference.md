@@ -519,7 +519,7 @@ Claims and their proof: [Evidence](Evidence) · [Efficiency](Efficiency) · [Ben
 | Discovery on 9 ATSs (5,471 boards), new-grad and alert sources, configurable window (`REGEN_DAYS`), queue prune | ✅ |
 | Fit gate, trust gate (ATS allowlist and scam signals) | ✅ |
 | JD-first resume composer, coverage fill, ATS read-back (median 100% coverage of your JD terms) | ✅ |
-| Apply: Greenhouse ✅ · Ashby ✅ (per-pass cap, bot-check aware) · Rippling ✅ · Workday + SmartRecruiters in the desk (you sign in) · Lever (captcha: assist list) · Workable (skipped while bot-walling) | ✅ |
+| Apply: Greenhouse ✅ · Ashby ✅ (per-pass cap, bot-check aware) · Rippling ✅ · Workday in the desk (vault accounts, on by default since 12-12) + SmartRecruiters (you sign in) · Lever (captcha: assist list) · Workable (skipped while bot-walling) | ✅ |
 | Freshness bands and priority (onsite first, tiers, learned reply rates) | ✅ v0.12 |
 | **Docker execution room and data bank**: pipeline + N appliers + relay, named volumes | ✅ v0.12 |
 | Hands-free email codes (Atom-feed relay; or IMAP with an app password) | ✅ v0.12 |
@@ -541,7 +541,7 @@ Claims and their proof: [Evidence](Evidence) · [Efficiency](Efficiency) · [Ben
 | v0.13 ✅ | Reach | Workday/iCIMS, SmartRecruiters, supervisor view of containers in /control, benchmarks B5–B7 |
 | v0.14–0.16 ✅ | Guardrails and front door | Supervisor guardrails, evals, desk, Rippling, answer queue, engine front page, proxy dataset |
 | **v1.0** ✅ | Public release | Security review of every local service, consistent versions, docs current |
-| v1.x | Reach further | Glassdoor / Indeed / Monster / ZipRecruiter discovery, Workday filler verified on real tenants, one-command setup |
+| v1.x | Reach further | Glassdoor / Indeed / Monster / ZipRecruiter discovery, iCIMS filler, one-command setup |
 
 ## Repository layout
 ```
@@ -558,7 +558,7 @@ regen-engine/
 ```
 
 ## Contributing
-Good first contributions: Workday / iCIMS form fillers (discovery is in), more discovery sources, graph-view polish, pgvector retrieval. Read [CONTRIBUTING.md](https://github.com/sameernagar-hub/regen-engine/blob/main/CONTRIBUTING.md) and use the fictional fixtures (`tests/fixtures/`, `profile.example/`), never real data.
+Good first contributions: an iCIMS form filler (discovery is in), more discovery sources, graph-view polish, pgvector retrieval. Read [CONTRIBUTING.md](https://github.com/sameernagar-hub/regen-engine/blob/main/CONTRIBUTING.md) and use the fictional fixtures (`tests/fixtures/`, `profile.example/`), never real data.
 
 ## License
 [MIT](https://github.com/sameernagar-hub/regen-engine/blob/main/LICENSE)

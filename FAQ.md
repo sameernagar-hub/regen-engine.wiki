@@ -16,7 +16,7 @@ delegate, answers as you from your presets and Fact Bank, remembers the answer, 
 see what Shadow recommends on `/shadow` while the calls ring.
 
 **Why only Greenhouse, Ashby, Lever and Workable?**
-They publish public job APIs and have consistent forms. Workday and iCIMS need accounts; adapters are planned with the
+They publish public job APIs and have consistent forms. Workday needs an account: the desk makes and uses one from the vault. iCIMS needs one too; its adapter is planned with the
 account created by you.
 
 **How many applications a day?**

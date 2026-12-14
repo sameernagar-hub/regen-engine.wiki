@@ -21,6 +21,13 @@ cover-letter boxes and "why this role" questions; before v1.2 those boxes were l
 Each adapter is a **generator**: it `yield`s at every field (a checkpoint) and at every wait (`yield <seconds>`), which
 is what lets the scheduler interleave many forms.
 
+## Workday, drops and requeue (12-11 to 12-13)
+- **Workday desk** is on by default (`targeting.json` `accounts: ["workday"]`). The ATS account vault (Postgres `ats_accounts`, Fernet key) makes or signs in accounts; the filler finds fields by input id (label fallback on social-first tenants); the How-did-you-hear order is job board, company website, LinkedIn, other, never social media. An unverified vault account opens its old activation mail once and retries.
+- **Verification mail** (`engine/apply/verify_mail.py`): every poll checks the newest mail, each message is fetched once, and a new account waits up to 180 s for it.
+- **Auto-drop** (`engine/autodrop.py`): a job whose latest state is a human-only blocker goes to `workspace/dropped_urls.txt` and is read as SKIPPED; the API and the desk hide it.
+- **`engine requeue [--dry-run]`**: parked jobs whose questions all have saved answers go back to the queue, pinned to their parked URL. Dead parks (role already submitted under another posting, title filtered, refused by the builder) are dropped.
+- **Free-text answers** (12-13): "built" matches whole words, incident / root-cause / debug questions are the persist kind, an unrecognised question gets plain facts, and "what type of sponsorship, by when" is answered from presets (status + future H-1B need).
+
 ## The answer resolver
 
 For every field label the resolver tries, in order:

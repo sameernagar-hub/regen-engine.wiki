@@ -10,6 +10,7 @@ inside the supervisor with leases, retries, daily budgets and a dead letter. Ign
 | Agent | Skill | Job |
 |---|---|---|
 | Captain | (controller) | Runs the engine and the crew, answers cord asks, does ops, watches the usage limit |
+| Spreader | regen-spread | Keeps applications spread across many employers and adds open early-career roles at big companies |
 | Scout | regen-supply | Keeps the queue fed: >= 20 new boards per run from rotating channels |
 | Clerk | regen-answers | Answers cord questions and parked application questions as Shadow, from the Fact Bank only |
 | Shadow's aide | regen-answers | Owns the parked-jobs backlog and tracks each to an end state |
