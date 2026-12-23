@@ -19,6 +19,9 @@ stalls waiting for a person who isn't there.
   to clear a screen.
 - **Shadow never touches a CAPTCHA** or a bot check, and declines every EEO question. Those jobs are filled up to
   the check and wait on the [Desk](Control-Room).
+- **Shadow never speaks for you about AI** (12-22). "Did you use AI?" and questions marked "do not use AI" wait for you.
+  Shadow, the crew and the drafting code are refused; only text you typed for that one job goes in, word for word, and it
+  is never reused on another job.
 
 ## Recommend, remember, learn
 1. **Recommends at call 1.** For each open question Shadow writes down what it would answer: your earlier answer,

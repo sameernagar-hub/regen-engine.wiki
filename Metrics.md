@@ -5,8 +5,8 @@ published.
 
 | Metric | Value | Reproduce |
 |---|---|---|
-| **Interviews and OAs per 100 verified applications** | **0.4 per 100** (2026-11-13, hand-checked): 509 verified, 1 OA, 1 interview, 0 offers; 95% Wilson interval 0.1 to 1.4. On 11-13 `report rate` printed 0.8 because the mail classifier filed two "thank you for applying" mails as interviews and a job alert as an offer (open bug). This is the number that matters, shown beside every volume figure. | `python -m engine report rate` (code: `engine/feedback/funnel.py`; an outcome counts when the mail classifier ties an OA / interview / offer mail to a verified application) |
-| Applications verified | 509 to date (2026-11-13) | `python -m engine report` |
+| **Interviews and OAs per 100 verified applications** | **0.5 per 100** (2026-12-22): 1,107 verified, 3 OAs, 2 interviews, 0 offers; 95% interval 0.2 to 1.1. The 2 interviews are the mail classifier's label and are not hand-checked. Earlier: 0.4 per 100 on 2026-11-13, hand-checked | `python -m engine report rate` |
+| Applications verified | 1,107 to date (2026-12-22) | `python -m engine report rate` |
 | Applications submitted | 542 to date (2026-11-13) | ledger: latest status `SUBMITTED` per posting; `python -m engine report` lists those whose proof is still on disk (proofs are pruned after 90 days) |
 | Best day | 49 (2026-10-10) | `python -m engine report 2026-10-10` |
 | Boards polled | ~7,100 live (7,575 listed, 438 of them dead; 2026-11-13); 'hot' passes rescan ~3,460 every 5 min in gear 2 | `workspace/boards.json`; a full scan prints the count |

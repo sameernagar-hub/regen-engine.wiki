@@ -14,11 +14,11 @@ REGEN is an open-source, local-first engine that runs a job search end to end:
 - **Shifts** speed with one control: the gearbox sets appliers and scan rate; your AI can drive every level.
 
 It is built like infrastructure: an append-only event log, a preemptive round-robin scheduler, typed APIs, an MCP
-server with 43 tools, a privacy gate in CI and 609 tests.
+server with 51 tools, a privacy gate in CI and 806 tests.
 
 | Applications submitted | Boards polled | Biggest day | MCP tools | Tests |
 |---|---|---|---|---|
-| **946** (ledger, 12-13; 17 OAs, 0 real interviews or offers) | **~8,650** | **49** (2026-10-10) | **43** | **609** |
+| **1,107** (ledger, 12-22; 0.5 per 100 matched to an OA or interview) | **~9,100** | **49** (2026-10-10) | **51** | **806** |
 
 ## The system in one picture
 
